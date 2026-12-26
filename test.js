@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');
+const M=require('./model');const a=M.model(),d=M.model(M.DEFAULT,'downside'),u=M.model(M.DEFAULT,'upside');
+const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-6,`${x} != ${y}`);
+assert.equal(a.activeCount,3);near(a.initial,235000);near(a.cash,781446.896);near(a.npv,92683.76898846729);near(a.roi,.257634466193245);near(a.payback,27.083963981662862);
+assert.equal(d.payback,null);assert.ok(d.npv<0);assert.ok(u.npv>a.npv);
+near(a.net,a.cash-a.totalCost);near(a.npv,-a.initial+a.rows.reduce((s,x)=>s+x.net/1.08**x.year,0));near(a.cash+a.noncash,a.capacity);near(a.project.reduce((s,p)=>s+p.npv,0),a.npv);
+assert.equal(a.eligible,false);assert.equal(a.gates.filter(x=>x.pass).length,5);
+let c=M.clone();c.financeGate=true;c.qualityGate=true;assert.equal(M.model(c).eligible,true);
+c.initiatives.find(p=>p.id==='governance').selected=false;assert.equal(M.model(c).eligible,false);assert.equal(M.model(c).gates.find(g=>g.name==='Governance dependency').pass,false);
+c=M.clone();c.initiatives.forEach(p=>p.cash=0);const z=M.model(c);assert.equal(z.cash,0);assert.ok(z.noncash>0);assert.ok(z.npv<0);assert.equal(z.payback,null);
+c=M.clone();c.setupBudget=100;assert.equal(M.model(c).gates.find(g=>g.name==='Upfront funding envelope').pass,false);
+c=M.clone();c.initiatives.forEach(p=>p.selected=false);assert.equal(M.model(c).roi,null);assert.equal(M.model(c).npv,0);assert.equal(M.model(c).eligible,false);
+c=M.clone();c.initiatives[0].adoption=[1,1,1];c.initiatives[0].effect=1;c.initiatives[0].cash=1;let p=M.model(c,'upside').project.find(p=>p.id==='knowledge');assert.ok(p.years.every(r=>r.adoption<=1&&r.effect<=1&&r.cashFraction<=1));
+assert.ok(M.csv(M.DEFAULT).split('\r\n').length===13);assert.ok(M.summary(M.DEFAULT).includes('no investment approval or realised savings'));assert.ok(M.summary(M.DEFAULT).includes('Further validation'));
+assert.equal(M.DEFAULT.financeGate,false);assert.equal(M.DEFAULT.initiatives[2].selected,false);
+let html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');assert.equal((html.match(/<\/script>/g)||[]).length,2);assert.ok(!html.includes('/*__MODEL__*/'));assert.ok(!html.includes('/*__APP__*/'));
+console.log('PASS: expected/downside/upside, independent cash flow, NPV, ROI, payback, noncash exclusion, budget, prerequisite gates, caps, empty/zero cases, exports, standalone build.');
