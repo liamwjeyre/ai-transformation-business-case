@@ -4,6 +4,20 @@
 
 An independent, AI-assisted portfolio prototype by Liam Worthington-Eyre. This fictional executive investment case demonstrates AI portfolio prioritisation, commercial modelling, adoption sensitivity, governance dependency, benefit ownership and evidence-led decision-making. No employer data, actual investments, validated ROI or savings are represented.
 
+## Personal project case study
+
+[Read the full case study](https://liamwjeyre.github.io/ai-transformation-business-case/case-study.html) · [Open the interactive prototype](https://liamwjeyre.github.io/ai-transformation-business-case/)
+
+**Make AI investment decisions that stand up to scrutiny.**
+
+- **Business problem:** AI proposals often translate theoretical time saved directly into cash savings. Without adoption, recurring costs, ownership and quality checks, an attractive headline ROI may hide implementation risk or benefit double counting.
+- **Experience informing the design:** Developing internal AI-enabled tools at Shopify has given me practical insight into repetitive operational effort, coaching preparation and knowledge access. That experience, combined with postgraduate digital transformation and operational leadership studies, informs my commercial thinking. I have not claimed P&L or investment-budget ownership; this is a demonstration of how I would approach investment appraisal with finance and delivery partners.
+- **Solution decision:** I built separate cash-convertible and noncash capacity assumptions and made adoption, effectiveness, eligibility, cost and conversion editable. Expected, downside and upside scenarios expose sensitivity. An evidence ledger separates forecast from observed results, while funding, governance, quality and finance checks remain independent of positive NPV.
+- **Enterprise implementation proposal:** Agree distinct workstream baselines, owners, eligible task definitions, cost estimates and quality guardrails with operations, technology and finance. Pilot on a narrow scope and measure adoption, effectiveness, net time and service quality; validate assumptions and ensure benefits are not counted twice. Ask finance to confirm any realised budget-line reduction, agree how remaining capacity will be reinvested and review the investment at explicit go/no-go milestones.
+- **Success measures:** Net capacity, Cash realisation, Commercial return, Quality and adoption.
+
+**Prototype evidence (not production results):** In the fictional expected case, the three-year NPV is €92,684, undiscounted cash ROI is 25.8% and modelled payback is 27.1 months. Downside NPV is negative. Finance and quality gates remain pending. These are arithmetic scenario outputs, not actual investment approval, realised savings or professional financial advice.
+
 ## What it does
 
 - Four distinct AI workstreams (knowledge assistant, workflow orchestration, customer onboarding and assurance), three included by default.
