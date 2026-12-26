@@ -4,19 +4,15 @@
 
 An independent, AI-assisted portfolio prototype by Liam Worthington-Eyre. This fictional executive investment case demonstrates AI portfolio prioritisation, commercial modelling, adoption sensitivity, governance dependency, benefit ownership and evidence-led decision-making. No employer data, actual investments, validated ROI or savings are represented.
 
-## Personal project case study
+## The question behind the model
 
-[Read the full case study](https://liamwjeyre.github.io/ai-transformation-business-case/case-study.html) · [Open the interactive prototype](https://liamwjeyre.github.io/ai-transformation-business-case/)
+I built this because the value of an AI project is often presented as time saved, even when nobody can explain how that time becomes a financial benefit. A support team might instead use the extra capacity to improve quality, tackle a backlog or coach colleagues. Those are different outcomes.
 
-**Make AI investment decisions that stand up to scrutiny.**
+The model keeps capacity and cash separate. You can change adoption, effectiveness, setup and running costs, and the proportion of saved time that may genuinely translate into a budget change. It also checks the funding and governance conditions independently of the ROI calculation.
 
-- **Business problem:** AI proposals often translate theoretical time saved directly into cash savings. Without adoption, recurring costs, ownership and quality checks, an attractive headline ROI may hide implementation risk or benefit double counting.
-- **Experience informing the design:** Developing internal AI-enabled tools at Shopify has given me practical insight into repetitive operational effort, coaching preparation and knowledge access. That experience, combined with postgraduate digital transformation and operational leadership studies, informs my commercial thinking. I do not present P&L or investment-budget ownership; this is a demonstration of how I would approach investment appraisal with finance and delivery partners.
-- **Solution decision:** I built separate cash-convertible and noncash capacity assumptions and made adoption, effectiveness, eligibility, cost and conversion editable. Expected, downside and upside scenarios expose sensitivity. An evidence ledger separates forecast from observed results, while funding, governance, quality and finance checks remain independent of positive NPV.
-- **Enterprise implementation proposal:** Agree distinct workstream baselines, owners, eligible task definitions, cost estimates and quality guardrails with operations, technology and finance. Pilot on a narrow scope and measure adoption, effectiveness, net time and service quality; validate assumptions and ensure benefits are not counted twice. Ask finance to confirm any realised budget-line reduction, agree how remaining capacity will be reinvested and review the investment at explicit go/no-go milestones.
-- **Success measures:** Net capacity, Cash realisation, Commercial return, Quality and adoption.
+**Try the downside case.** The expected fictional scenario has a three-year NPV of €92,684, 25.8% undiscounted cash ROI and 27.1-month payback. The downside is negative. These are hypothetical numbers, not actual budget ownership, realised benefits or an investment recommendation.
 
-**Prototype evidence (not production results):** In the fictional expected case, the three-year NPV is €92,684, undiscounted cash ROI is 25.8% and modelled payback is 27.1 months. Downside NPV is negative. Finance and quality gates remain pending. These are arithmetic scenario outputs, not actual investment approval, realised savings or professional financial advice.
+[Read the case study](https://liamwjeyre.github.io/ai-transformation-business-case/case-study.html) · [Try the demo](https://liamwjeyre.github.io/ai-transformation-business-case/)
 
 ## What it does
 
@@ -45,7 +41,7 @@ All figures are arithmetic outputs from synthetic assumptions. Upfront budget �
 For each included initiative and year:
 
 - Eligible annual tasks = base task volume × scenario volume multiplier × (1 + annual growth)^(year−1).
-- Adoption, effectiveness and cash-conversion fraction = entered assumptions × relevant scenario multiplier, clamped to 0–1.
+- Adoption, effectiveness and cash-conversion fraction = entered assumptions × relevant scenario multiplier, clamped to 0 to 1.
 - Released hours = eligible tasks × minutes potentially saved ÷ 60 × adoption × effectiveness.
 - Gross capacity proxy = released hours × assumed loaded labour rate.
 - Hypothetical cash-convertible benefit = gross capacity proxy × cash-conversion fraction. Non-cash capacity = gross capacity proxy − cash benefit. They are mutually exclusive.
@@ -91,4 +87,4 @@ This is educational commercial planning, not financial advice, actual procuremen
 
 ## Visual assets
 
-Project-specific vector artwork, SVG navigation icons, favicons and social preview graphics are maintained in the central [portfolio assets directory](https://github.com/liamwjeyre/liamwjeyre.github.io/tree/main/assets). The published project uses the sibling <code>../assets/</code> path on GitHub Pages; for a fully offline visual preview, place that directory alongside the cloned project folder (the application logic remains independent of the artwork).
+The artwork, icons and sharing images live in the [portfolio assets folder](https://github.com/liamwjeyre/liamwjeyre.github.io/tree/main/assets). For a local preview with the original styling, put that folder alongside this project so the relative `../assets/` paths work. The app logic does not need the artwork.
