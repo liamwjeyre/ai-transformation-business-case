@@ -88,3 +88,7 @@ node test.js
 Files: model.js (pure deterministic model and exports), app.js (browser UI and ledger), template.html (responsive design), index.html (built static app), build.js, test.js and README.md. Executable tests verify arithmetic, scenario direction, zero-cost/cash cases, governance and review prerequisites, budget gates, assumption clamps and exports. Browser interactivity is separate from formula tests.
 
 This is educational commercial planning, not financial advice, actual procurement, regulated investment guidance or production AI deployment.
+
+## Visual assets
+
+Project-specific vector artwork, SVG navigation icons, favicons and social preview graphics are maintained in the central [portfolio assets directory](https://github.com/liamwjeyre/liamwjeyre.github.io/tree/main/assets). The published project uses the sibling <code>../assets/</code> path on GitHub Pages; for a fully offline visual preview, place that directory alongside the cloned project folder (the application logic remains independent of the artwork).
